@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korean Numbers &amp; Counters — Free Converter &amp; 10-Second Quiz | Blueskies Korean Study</title>
+<meta name="description" content="Free interactive tool: type any number and see the native and Sino-Korean readings, telling time (세 시 이십오 분), money (이만 오천 원), age, months (유월 · 시월) and 10 everyday counters — then take a 10-second speed quiz. English, Japanese and Spanish.">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2D2D'/%3E%3Ctext x='32' y='45' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23F6F2EA'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../" aria-label="Blueskies Korean Study">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span class="brand-text">
+        <span class="brand-name">Blueskies Korean Study</span>
+        <span class="brand-sub" id="brandSub">Korean Numbers &amp; Counters</span>
+      </span>
+    </a>
+    <a class="tool-link" href="../" id="navKiosk">← Café Kiosk</a>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker" id="heroKicker">FREE WEB TOOL · 02</div>
+    <h1 id="heroTitle">Korean Numbers &amp; Counters</h1>
+    <p class="hero-lead" id="heroLead"></p>
+    <ul class="rule-strip">
+      <li><span class="rule-tag native" id="ruleNativeLabel">Native · 고유어</span><span id="ruleNativeText"></span></li>
+      <li><span class="rule-tag sino" id="ruleSinoLabel">Sino · 한자어</span><span id="ruleSinoText"></span></li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <div class="col-main">
+
+      <section class="card conv" aria-labelledby="convTitle">
+        <div class="card-kicker"><span id="convKicker">01 — CONVERTER</span><span class="ko">숫자 변환기</span></div>
+        <h2 class="card-title" id="convTitle">Type a number</h2>
+
+        <div class="num-entry">
+          <input id="numInput" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="6" aria-label="Number from 0 to 99,999">
+          <span class="num-range" id="numRange">0 – 99,999</span>
+        </div>
+
+        <div class="quick-row">
+          <span class="quick-label" id="quickLabel">Quick picks</span>
+          <div class="quick-chips" id="quickChips" role="group"></div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <div class="tile-head"><span class="tlabel" id="lblNative">Native number</span><span class="tsub">고유어</span></div>
+            <div class="tile-main" id="outNative">여섯</div>
+            <div class="tile-chips" id="nativeChips"></div>
+            <div class="tile-note" id="noteNative"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-head"><span class="tlabel" id="lblSino">Sino-Korean number</span><span class="tsub">한자어</span></div>
+            <div class="tile-main" id="outSino">육</div>
+            <div class="tile-note" id="noteSino"></div>
+          </div>
+
+          <div class="tile span2">
+            <div class="tile-head"><span class="tlabel" id="lblCounter">With a counter</span><span class="tsub" id="counterSub">단위 명사</span></div>
+            <div class="counter-chips" id="counterChips" role="group"></div>
+            <div class="tile-main" id="outCounter">여섯 개</div>
+            <div class="tile-second" id="outCounterSecond"></div>
+            <div class="tile-note" id="outCounterNote"></div>
+          </div>
+
+          <div class="tile">
+            <div class="tile-head"><span class="tlabel" id="lblMoney">Money</span><span class="tsub">원</span></div>
+            <div class="tile-main" id="outMoney">육 원</div>
+            <div class="tile-note" id="noteMoney"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-head"><span class="tlabel" id="lblAge">Age</span><span class="tsub">살 · 세</span></div>
+            <div class="tile-main" id="outAge">여섯 살</div>
+            <div class="tile-second" id="outAgeSecond"></div>
+            <div class="tile-note" id="noteAge"></div>
+          </div>
+
+          <div class="tile span2">
+            <div class="tile-head"><span class="tlabel" id="lblMonth">Month</span><span class="tsub">월</span><span class="badge-irregular" id="monthBadge" hidden>IRREGULAR</span></div>
+            <div class="tile-main" id="outMonth">유월</div>
+            <div class="tile-note" id="noteMonth"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card time" aria-labelledby="timeTitle">
+        <div class="card-kicker"><span id="timeKicker">02 — TELLING TIME</span><span class="ko">시 · 분</span></div>
+        <h2 class="card-title" id="timeTitle">시 + 분</h2>
+        <p class="section-lead" id="timeLead"></p>
+
+        <div class="time-controls">
+          <div class="tc-field">
+            <label for="hourSel" id="hourLabel">Hour</label>
+            <select id="hourSel" aria-label="Hour"></select>
+          </div>
+          <span class="tc-colon" aria-hidden="true">:</span>
+          <div class="tc-field">
+            <label for="minSel" id="minuteLabel">Minute</label>
+            <select id="minSel" aria-label="Minute"></select>
+          </div>
+        </div>
+
+        <div class="time-out" id="timeOut" aria-live="polite">세 시 이십오 분</div>
+        <div class="time-extra" id="timeExtra"></div>
+        <div class="time-presets">
+          <span class="quick-label" id="timePresetsLabel">Try</span>
+          <div class="quick-chips" id="timePresets" role="group"></div>
+        </div>
+        <div class="tile-note" id="timeNote"></div>
+      </section>
+
+    </div>
+
+    <aside class="col-side">
+      <section class="card quiz" id="quizCard" aria-labelledby="quizTitle">
+        <div class="card-kicker"><span id="quizKicker">03 — SPEED QUIZ</span><span class="ko">10초 퀴즈</span></div>
+        <h2 class="card-title" id="quizTitle">10-second speed quiz</h2>
+        <div id="quizBody"></div>
+      </section>
+
+      <section class="card notes" aria-labelledby="notesTitle">
+        <div class="card-kicker"><span id="notesKicker">FIELD NOTES</span><span class="ko">함정 노트</span></div>
+        <h2 class="card-title" id="notesTitle">Four traps to remember</h2>
+        <ul class="notes-list" id="notesList"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="cta" id="cheatsheet" aria-labelledby="ctaTitle">
+    <div class="cta-kicker" id="ctaKicker">CHEAT SHEET</div>
+    <h2 id="ctaTitle">The whole system, on one page.</h2>
+    <p id="ctaBody"></p>
+    <div class="cta-grid">
+      <a class="cta-link cta-paid" href="https://blueskies34.gumroad.com/l/korean-numbers-counters" target="_blank" rel="noopener" id="ctaPaid">
+        <span class="cta-tag" id="ctaPaidTag">PAID · $3.99 · 24-PAGE PDF</span>
+        <strong id="ctaPaidTitle">Korean Numbers &amp; Counters — Master Cheat Sheet</strong>
+        <span class="desc" id="ctaPaidDesc"></span>
+        <span class="cta-cta" id="ctaPaidBtn">Get the cheat sheet →</span>
+      </a>
+      <a class="cta-link" href="https://blueskies34.gumroad.com/l/korean-numbers-counters-free-sample" target="_blank" rel="noopener" id="ctaFree">
+        <span class="cta-tag" id="ctaFreeTag">FREE · 5-PAGE SAMPLE</span>
+        <strong id="ctaFreeTitle">Numbers &amp; Counters — Free Sample</strong>
+        <span class="desc" id="ctaFreeDesc"></span>
+        <span class="cta-cta" id="ctaFreeBtn">Download the free sample →</span>
+      </a>
+    </div>
+    <div class="cta-extra">
+      <span id="ctaExtraLabel">All products:</span>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener">blueskies34.gumroad.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Blueskies Korean Study</span>
+    <span class="footer-links">
+      <a href="../" id="footerKiosk">☕ Café Kiosk Simulator</a>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener" id="footerStore">Gumroad store</a>
+    </span>
+    <span class="footer-note" id="footerNote">Free practice · No account needed</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
