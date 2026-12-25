@@ -404,6 +404,8 @@
       processing: 'Processing your card payment…',
       underKiosk: 'A real Korean café kiosk screen, recreated for practice. Free, no sign-up.',
       footerNote: 'Free practice · No account needed',
+      toolLink: 'Numbers',
+      footerTool: 'Numbers & Counters — free converter & quiz →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'Keep going after the kiosk',
@@ -472,6 +474,8 @@
       processing: 'カード決済を処理しています…',
       underKiosk: '本物の韓国カフェのキオスク画面を再現した練習ツール。無料・登録不要。',
       footerNote: '無料で練習 · 登録不要',
+      toolLink: '数字',
+      footerTool: '数字・助数詞 — 無料変換＆クイズ →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'キオスクの次は、旅で使える韓国語へ',
@@ -540,6 +544,8 @@
       processing: 'Procesando el pago con tarjeta…',
       underKiosk: 'Pantalla de kiosco de café coreano recreada para practicar. Gratis y sin registro.',
       footerNote: 'Práctica gratuita · Sin cuenta',
+      toolLink: 'Números',
+      footerTool: 'Números y contadores — conversor y quiz gratis →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'Sigue practicando después del kiosco',
@@ -1008,6 +1014,8 @@
     document.getElementById('brandSub').textContent = t.brandSub;
     document.getElementById('underKiosk').textContent = t.underKiosk;
     document.getElementById('footerNote').textContent = t.footerNote;
+    document.getElementById('toolLinkText').textContent = t.toolLink;
+    document.getElementById('footerToolLink').textContent = t.footerTool;
 
     var ht = document.getElementById('hintToggle');
     ht.setAttribute('aria-pressed', state.hints ? 'true' : 'false');
