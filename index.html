@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korean Café Kiosk Simulator — Blueskies Korean Study</title>
+<meta name="description" content="Free interactive practice for ordering at a Korean café kiosk. Walk through 매장에서 식사 vs 포장, a sold-out menu, options, card payment and 호출번호 57 — with English, Japanese and Spanish hints.">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2D2D'/%3E%3Ctext x='32' y='45' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23F6F2EA'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Blueskies Korean Study">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span class="brand-text">
+        <span class="brand-name">Blueskies Korean Study</span>
+        <span class="brand-sub" id="brandSub">Korean Café Kiosk Simulator</span>
+      </span>
+    </a>
+    <button id="resetBtn" class="reset-btn" type="button" data-action="newOrder" aria-label="Start over" title="Start over">↺</button>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
+      </div>
+      <button id="hintToggle" class="hint-toggle" type="button" data-action="toggleHints" aria-pressed="false">
+        <span class="ht-flag">힌트</span><span id="hintToggleText">Turn hints on</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Korean café kiosk simulator">
+    <div class="steps-wrap">
+      <ol id="steps" class="steps" aria-hidden="true"></ol>
+      <div id="stepNow" class="step-now"></div>
+    </div>
+    <div class="kiosk">
+      <div class="kiosk-screen" id="screen"></div>
+    </div>
+    <p class="under-kiosk" id="underKiosk"></p>
+  </section>
+  <aside class="aside">
+    <section class="card hint-card" id="hintCard" aria-label="Hints"></section>
+    <section class="card mission-card" id="missionCard" aria-label="Missions"></section>
+  </aside>
+</main>
+
+<section class="after" id="after" hidden></section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Blueskies Korean Study</span>
+    <span class="footer-note" id="footerNote"></span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="peek" class="peek" hidden></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-action="closeCoupon"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-kicker" id="modalKicker"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <label class="modal-label" id="modalLabel" for="couponInput"></label>
+    <input id="couponInput" class="modal-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <p class="modal-err" id="modalErr" role="alert"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-action="closeCoupon" id="modalCancel"></button>
+      <button type="button" class="btn-primary" data-action="applyCoupon" id="modalApply"></button>
+    </div>
+  </div>
+</div>
+
+<div id="processing" class="processing" hidden>
+  <div class="processing-box" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="po-kr" id="procKr"></div>
+    <div class="po-loc" id="procLoc"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
