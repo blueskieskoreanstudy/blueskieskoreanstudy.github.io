@@ -85,6 +85,8 @@
     en: {
       brandSub: 'Korean Numbers & Counters',
       navKiosk: '← Café Kiosk',
+      navSound: 'Sound',
+      navKiip: 'KIIP CBT',
       heroKicker: 'FREE WEB TOOL · 02',
       heroTitle: 'Korean Numbers & Counters',
       heroLead: 'Koreans count with two number systems — one for people, hours and objects, one for money, minutes, dates and floors. Type a number and see how it really sounds.',
@@ -165,11 +167,15 @@
       ctaExtraLabel: 'All products:',
       footerNote: 'Free practice · No account needed',
       footerKiosk: '☕ Café Kiosk Simulator',
+      footerSound: 'Pronunciation Converter',
+      footerKiip: 'KIIP CBT Practice',
       footerStore: 'Gumroad store'
     },
     ja: {
       brandSub: '韓国語の数字と助数詞',
       navKiosk: '← カフェ キオスク',
+      navSound: '発音',
+      navKiip: 'KIIP CBT',
       heroKicker: '無料 WEB ツール · 02',
       heroTitle: '韓国語の数字と助数詞',
       heroLead: '韓国語の数え方は2種類あります。人・時間・ものを数える固有数詞と、お金・分・日付・階に使う漢字語数詞。数字を入れると、実際の言い方がすぐ分かります。',
@@ -250,11 +256,15 @@
       ctaExtraLabel: 'すべての商品：',
       footerNote: '無料で練習 · 登録不要',
       footerKiosk: '☕ カフェ キオスク',
+      footerSound: '発音コンバーター',
+      footerKiip: 'KIIP CBT 模擬試験',
       footerStore: 'Gumroad ストア'
     },
     es: {
       brandSub: 'Números y contadores',
       navKiosk: '← Kiosco de café',
+      navSound: 'Pronunciación',
+      navKiip: 'KIIP CBT',
       heroKicker: 'HERRAMIENTA WEB GRATIS · 02',
       heroTitle: 'Números y contadores en coreano',
       heroLead: 'En coreano se cuentan dos sistemas: uno para personas, horas y objetos, y otro para dinero, minutos, fechas y pisos. Escribe un número y mira cómo se dice de verdad.',
@@ -335,6 +345,8 @@
       ctaExtraLabel: 'Todos los productos:',
       footerNote: 'Práctica gratuita · Sin cuenta',
       footerKiosk: '☕ Kiosco de café',
+      footerSound: 'Conversor de pronunciación',
+      footerKiip: 'Simulacro KIIP CBT',
       footerStore: 'Tienda Gumroad'
     }
   };
@@ -374,6 +386,8 @@
 
     setText('brandSub', t.brandSub);
     setText('navKiosk', t.navKiosk);
+    setText('navSound', t.navSound);
+    setText('navKiip', t.navKiip);
     setText('heroKicker', t.heroKicker);
     setText('heroTitle', t.heroTitle);
     setText('heroLead', t.heroLead);
@@ -429,6 +443,8 @@
     setText('ctaExtraLabel', t.ctaExtraLabel);
 
     setText('footerKiosk', t.footerKiosk);
+    setText('footerSound', t.footerSound);
+    setText('footerKiip', t.footerKiip);
     setText('footerStore', t.footerStore);
     setText('footerNote', t.footerNote);
 
