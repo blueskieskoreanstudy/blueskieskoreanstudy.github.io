@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korean Pronunciation Converter — 받침 &amp; Sound Changes | Blueskies Korean Study</title>
+<meta name="description" content="Free interactive tool: type any Korean word and see how it is really pronounced. Batchim, double batchim, linking, nasalization, lateralization, tensification, aspiration, ㅎ-dropping and palatalization — applied step by step, with romanization, word chips and a 10-second quiz. English, Japanese and Spanish.">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2D2D'/%3E%3Ctext x='32' y='45' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23F6F2EA'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../" aria-label="Blueskies Korean Study">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span class="brand-text">
+        <span class="brand-name">Blueskies Korean Study</span>
+        <span class="brand-sub" id="brandSub">Korean Pronunciation</span>
+      </span>
+    </a>
+    <a class="tool-link" href="../" id="navKiosk">← Café Kiosk</a>
+    <a class="tool-link" href="../numbers/" id="navNumbers">123 Numbers</a>
+    <a class="tool-link" href="../kiip/" id="navKiip">KIIP CBT</a>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker" id="heroKicker">FREE WEB TOOL · 03</div>
+    <h1 id="heroTitle">Korean Pronunciation Converter</h1>
+    <p class="hero-lead" id="heroLead"></p>
+    <ul class="rule-strip">
+      <li><span class="rule-tag native" id="ruleSevenLabel">7 받침 sounds</span><span id="ruleSevenText" lang="ko">ㄱ · ㄴ · ㄷ · ㄹ · ㅁ · ㅂ · ㅇ</span></li>
+      <li><span class="rule-tag sino" id="ruleDoubleLabel">11 double batchim</span><span id="ruleDoubleText" lang="ko">ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ</span></li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <div class="col-main">
+
+      <section class="card conv" aria-labelledby="convTitle">
+        <div class="card-kicker"><span id="convKicker">01 — CONVERTER</span><span class="ko">발음 변환기</span></div>
+        <h2 class="card-title" id="convTitle">Type a Korean word</h2>
+
+        <div class="sound-entry">
+          <input id="soundInput" class="sound-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" value="국물" lang="ko" aria-label="Korean word or short phrase">
+          <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear">×</button>
+        </div>
+
+        <div class="quick-row">
+          <span class="quick-label" id="chipsLabel">Try one</span>
+          <div class="quick-chips" id="wordChips" role="group"></div>
+        </div>
+
+        <div class="res" id="resultBlock" aria-live="polite">
+          <div class="res-src-wrap">
+            <span class="res-label" id="srcLabel">Word</span>
+            <span class="res-src" id="srcOut" lang="ko">국물</span>
+          </div>
+          <div class="res-main">
+            <span class="res-pron" id="pronOut" lang="ko">[궁물]</span>
+            <span class="res-rom" id="romOut">gungmul</span>
+          </div>
+          <div class="res-subhead" id="sylLabel">Syllable by syllable</div>
+          <div class="syl-strip" id="sylStrip"></div>
+          <div class="res-subhead" id="badgesLabel">Rules applied</div>
+          <div class="rule-badges" id="ruleBadges"></div>
+          <div class="tile-note" id="ruleNote"></div>
+        </div>
+
+        <div class="result-empty" id="emptyMsg" hidden></div>
+      </section>
+
+      <section class="card notes" aria-labelledby="notesTitle">
+        <div class="card-kicker"><span id="notesKicker">FIELD NOTES</span><span class="ko">함정 노트</span></div>
+        <h2 class="card-title" id="notesTitle">Four traps to remember</h2>
+        <ul class="notes-list notes-list-wide" id="notesList"></ul>
+      </section>
+
+    </div>
+
+    <aside class="col-side">
+      <section class="card quiz" id="quizCard" aria-labelledby="quizTitle">
+        <div class="card-kicker"><span id="quizKicker">02 — SPEED QUIZ</span><span class="ko">10초 발음 퀴즈</span></div>
+        <h2 class="card-title" id="quizTitle">10-second pronunciation quiz</h2>
+        <div id="quizBody"></div>
+      </section>
+
+      <section class="card rules-key" aria-labelledby="keyTitle">
+        <div class="card-kicker"><span id="keyKicker">RULE KEY</span><span class="ko">규칙 범례</span></div>
+        <h2 class="card-title" id="keyTitle">Rule badges</h2>
+        <ul class="key-list" id="keyList"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="cta" id="drillbook" aria-labelledby="ctaTitle">
+    <div class="cta-kicker" id="ctaKicker">DRILL BOOK</div>
+    <h2 id="ctaTitle">Every rule, drilled on paper.</h2>
+    <p id="ctaBody"></p>
+    <div class="cta-grid">
+      <a class="cta-link cta-paid" href="https://blueskies34.gumroad.com/l/korean-pronunciation-drill" target="_blank" rel="noopener" id="ctaPaid">
+        <span class="cta-tag" id="ctaPaidTag">PAID · $4.99 · 32-PAGE PDF</span>
+        <strong id="ctaPaidTitle">Korean Pronunciation Rules &amp; Drill Book</strong>
+        <span class="desc" id="ctaPaidDesc"></span>
+        <span class="cta-cta" id="ctaPaidBtn">Get the drill book →</span>
+      </a>
+      <a class="cta-link" href="https://blueskies34.gumroad.com/l/korean-pronunciation-drill-free-sample" target="_blank" rel="noopener" id="ctaFree">
+        <span class="cta-tag" id="ctaFreeTag">FREE · 5-PAGE SAMPLE</span>
+        <strong id="ctaFreeTitle">Pronunciation Rules — Free Sample</strong>
+        <span class="desc" id="ctaFreeDesc"></span>
+        <span class="cta-cta" id="ctaFreeBtn">Download the free sample →</span>
+      </a>
+    </div>
+    <div class="cta-extra">
+      <span id="ctaExtraLabel">All products:</span>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener">blueskies34.gumroad.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Blueskies Korean Study</span>
+    <span class="footer-links">
+      <a href="../" id="footerKiosk">☕ Café Kiosk Simulator</a>
+      <a href="../numbers/" id="footerNumbers">123 Numbers &amp; Counters</a>
+      <a href="../kiip/" id="footerKiip">KIIP CBT</a>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener" id="footerStore">Gumroad store</a>
+    </span>
+    <span class="footer-note" id="footerNote">Free practice · No account needed</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
