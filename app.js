@@ -405,7 +405,11 @@
       underKiosk: 'A real Korean café kiosk screen, recreated for practice. Free, no sign-up.',
       footerNote: 'Free practice · No account needed',
       toolLink: 'Numbers',
+      toolSound: 'Sound',
+      toolKiip: 'KIIP CBT',
       footerTool: 'Numbers & Counters — free converter & quiz →',
+      footerSound: 'Sound — pronunciation converter →',
+      footerKiip: 'KIIP CBT mock exam →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'Keep going after the kiosk',
@@ -475,7 +479,11 @@
       underKiosk: '本物の韓国カフェのキオスク画面を再現した練習ツール。無料・登録不要。',
       footerNote: '無料で練習 · 登録不要',
       toolLink: '数字',
+      toolSound: '発音',
+      toolKiip: 'KIIP CBT',
       footerTool: '数字・助数詞 — 無料変換＆クイズ →',
+      footerSound: '発音コンバーター →',
+      footerKiip: 'KIIP CBT 模擬試験 →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'キオスクの次は、旅で使える韓国語へ',
@@ -545,7 +553,11 @@
       underKiosk: 'Pantalla de kiosco de café coreano recreada para practicar. Gratis y sin registro.',
       footerNote: 'Práctica gratuita · Sin cuenta',
       toolLink: 'Números',
+      toolSound: 'Pronunciación',
+      toolKiip: 'KIIP CBT',
       footerTool: 'Números y contadores — conversor y quiz gratis →',
+      footerSound: 'Conversor de pronunciación →',
+      footerKiip: 'Simulacro KIIP CBT →',
       cta: {
         kicker: 'Blueskies Korean Study',
         title: 'Sigue practicando después del kiosco',
@@ -1015,7 +1027,11 @@
     document.getElementById('underKiosk').textContent = t.underKiosk;
     document.getElementById('footerNote').textContent = t.footerNote;
     document.getElementById('toolLinkText').textContent = t.toolLink;
+    document.getElementById('toolSoundText').textContent = t.toolSound;
+    document.getElementById('toolKiipText').textContent = t.toolKiip;
     document.getElementById('footerToolLink').textContent = t.footerTool;
+    document.getElementById('footerSound').textContent = t.footerSound;
+    document.getElementById('footerKiip').textContent = t.footerKiip;
 
     var ht = document.getElementById('hintToggle');
     ht.setAttribute('aria-pressed', state.hints ? 'true' : 'false');

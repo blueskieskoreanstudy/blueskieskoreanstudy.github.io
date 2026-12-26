@@ -1052,7 +1052,8 @@ body.hints-on .cl-opts .kr { flex-direction: column; align-items: flex-start; ga
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* ---------- cross-link to free web tool 02 (/numbers/) ---------- */
+/* ---------- cross-links to the free web tools (/numbers/, /sound/, /kiip/) ---------- */
+.tool-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tool-link {
   appearance: none;
   display: inline-flex;
@@ -1087,6 +1088,9 @@ body.hints-on .cl-opts .kr { flex-direction: column; align-items: flex-start; ga
 .footer-link:hover { color: var(--red); border-color: var(--red); }
 @media (max-width: 560px) {
   .brand-name { font-size: 12.5px; }
+  .tool-links { order: 2; width: 100%; gap: 5px; }
+  #resetBtn { order: 1; }
+  .topbar-actions { order: 3; }
   .tool-link { padding: 4px 8px 4px 5px; font-size: 11px; min-height: 32px; gap: 5px; }
   .tool-link .tl-flag { font-size: 10px; padding: 2px 5px; }
 }
