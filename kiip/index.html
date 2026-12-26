@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국 귀화(KIIP) CBT 모의고사 연습 — KIIP Citizenship CBT Practice | Blueskies Korean Study</title>
+<meta name="description" content="Free KIIP citizenship assessment practice: a 20-question timed CBT mock exam (10 minutes), a 10-question speed OX drill, and focused practice across 8 subjects — Korean, Korea general, geography & climate, society, culture, history, law & politics, economy. Original practice questions written from objective facts, with an English assist toggle.">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2D2D'/%3E%3Ctext x='32' y='45' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23F6F2EA'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Blueskies Korean Study">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span class="brand-text">
+        <span class="brand-name">Blueskies Korean Study</span>
+        <span class="brand-sub" id="brandSub">KIIP CITIZENSHIP CBT</span>
+      </span>
+    </a>
+    <a class="tool-link" href="../" id="navKiosk">← Café Kiosk</a>
+    <a class="tool-link" href="../numbers/" id="navNumbers">123 Numbers</a>
+    <a class="tool-link" href="../sound/" id="navSound">Sound</a>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language / 언어 (KO/EN)">
+        <button type="button" data-lang="ko" lang="ko" class="active">KO</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker" id="heroKicker">FREE WEB TOOL · 04</div>
+    <h1 id="heroTitle">한국 귀화(KIIP) CBT 모의고사 연습</h1>
+    <p class="hero-lead" id="heroLead"></p>
+    <ul class="rule-strip">
+      <li><span class="rule-tag native" id="ruleTag1">실제 시험</span><span id="ruleText1">45문항 · 70분 · 100점 만점</span></li>
+      <li><span class="rule-tag sino" id="ruleTag2">합격</span><span id="ruleText2">60점 이상 (소수점 이하 절사)</span></li>
+      <li><span class="rule-tag" id="ruleTag3" style="background:#A9854F">객관식</span><span id="ruleText3">36문항 65점 + 작문 10점 + 구술 25점</span></li>
+    </ul>
+    <div class="disclaimer">
+      <b>NOTICE</b>
+      <span class="disclaimer-text">Independent study aid · Not affiliated with the Ministry of Justice or KIIP · Unofficial original practice questions.</span>
+    </div>
+    <div class="assist-row" id="assistRow">
+      <button type="button" class="assist-toggle" id="assistToggle" aria-pressed="true">
+        <span class="sw" aria-hidden="true"></span>
+        <span id="assistText">영어 보조</span>
+      </button>
+      <span class="assist-note" id="assistNote"></span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="col-main">
+
+      <section class="card" id="modeCard" aria-labelledby="modeTitle">
+        <div class="card-kicker"><span id="modeKicker">PRACTICE MODES</span><span class="ko" id="modeKickerKo">연습 방식</span></div>
+        <h2 class="card-title" id="modeTitle">어떻게 연습할까요?</h2>
+
+        <div class="mode-tabs" role="tablist" aria-label="Practice modes">
+          <button type="button" class="mode-tab" role="tab" id="modeMock" data-mode="mock" aria-selected="true">
+            <span class="mt-num">01 — MOCK EXAM</span>
+            <span class="mt-name" id="modeMockName">실전 CBT 모의고사</span>
+            <span class="mt-meta" id="modeMockMeta">20문항 · 10분 · 60점 합격선</span>
+          </button>
+          <button type="button" class="mode-tab" role="tab" id="modeOx" data-mode="ox" aria-selected="false">
+            <span class="mt-num">02 — SPEED OX</span>
+            <span class="mt-name" id="modeOxName">스피드 OX</span>
+            <span class="mt-meta" id="modeOxMeta">10문항 · 바로 정답·해설</span>
+          </button>
+          <button type="button" class="mode-tab" role="tab" id="modeFocus" data-mode="focus" aria-selected="false">
+            <span class="mt-num">03 — FOCUS</span>
+            <span class="mt-name" id="modeFocusName">과목별 집중 연습</span>
+            <span class="mt-meta" id="modeFocusMeta">8과목 중 선택 · 8문항</span>
+          </button>
+        </div>
+
+        <div class="mode-panel" id="modePanel"></div>
+      </section>
+
+      <section class="card" id="examCard" aria-labelledby="examTitle" hidden>
+        <h2 class="card-title" id="examTitle" hidden>문제</h2>
+        <div id="examRoot"></div>
+      </section>
+
+      <section class="card" id="resultCard" aria-labelledby="resultTitle" hidden>
+        <h2 class="card-title" id="resultTitle" hidden>결과</h2>
+        <div id="resultRoot"></div>
+      </section>
+
+      <section class="card howto" aria-labelledby="howtoTitle">
+        <div class="card-kicker"><span id="howtoKicker">HOW TO USE</span><span class="ko" id="howtoKickerKo">풀이 안내</span></div>
+        <h2 class="card-title" id="howtoTitle">이 도구 사용법</h2>
+        <ol class="howto-list" id="howtoList"></ol>
+      </section>
+
+    </div>
+
+    <aside class="col-side">
+      <section class="card facts" aria-labelledby="factsTitle">
+        <div class="card-kicker"><span id="factsKicker">EXAM FACTS</span><span class="ko" id="factsKickerKo">시험 정보</span></div>
+        <h2 class="card-title" id="factsTitle">실제 귀화용 종합평가</h2>
+        <ul class="facts-list" id="factsList"></ul>
+        <div class="facts-warn" id="factsWarn"></div>
+        <div class="facts-note" id="factsNote"></div>
+      </section>
+
+      <section class="card" aria-labelledby="subjTitle">
+        <div class="card-kicker"><span id="subjKicker">8 SUBJECTS</span><span class="ko" id="subjKickerKo">과목별 문항</span></div>
+        <h2 class="card-title" id="subjTitle">문제은행 한눈에</h2>
+        <ul class="subj-key" id="subjKey"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="cta" id="kiipPrep" aria-labelledby="ctaTitle">
+    <div class="cta-kicker" id="ctaKicker">KIIP PREP BOOK</div>
+    <h2 id="ctaTitle">8과목 핵심 요약 + OX 150제, 종이로 한 번 더.</h2>
+    <p id="ctaBody"></p>
+    <div class="cta-grid">
+      <a class="cta-link cta-paid" href="https://blueskies34.gumroad.com/l/kiip-citizenship-prep" target="_blank" rel="noopener" id="ctaPaid">
+        <span class="cta-tag" id="ctaPaidTag">PAID · $4.99 · PDF</span>
+        <strong id="ctaPaidTitle">KIIP Citizenship Prep — 8 Subjects &amp; OX 150</strong>
+        <span class="desc" id="ctaPaidDesc"></span>
+        <span class="cta-cta" id="ctaPaidBtn">Get the prep book →</span>
+      </a>
+      <a class="cta-link" href="https://blueskies34.gumroad.com/l/kiip-citizenship-prep-free-sample" target="_blank" rel="noopener" id="ctaFree">
+        <span class="cta-tag" id="ctaFreeTag">FREE · SAMPLE PDF</span>
+        <strong id="ctaFreeTitle">KIIP Citizenship Prep — Free Sample</strong>
+        <span class="desc" id="ctaFreeDesc"></span>
+        <span class="cta-cta" id="ctaFreeBtn">Download the free sample →</span>
+      </a>
+    </div>
+    <div class="cta-extra">
+      <span id="ctaExtraLabel">All products:</span>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener" id="ctaStore">blueskies34.gumroad.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.kiiptest.org/guide/compre-evaluation" target="_blank" rel="noopener" id="ctaOfficial">Official KIIP guide (kiiptest.org)</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Blueskies Korean Study</span>
+    <span class="footer-links">
+      <a href="../" id="footerKiosk">☕ Café Kiosk Simulator</a>
+      <a href="../numbers/" id="footerNumbers">123 Numbers &amp; Counters</a>
+      <a href="../sound/" id="footerSound">Korean Pronunciation</a>
+      <a href="https://blueskies34.gumroad.com" target="_blank" rel="noopener" id="footerStore">Gumroad store</a>
+    </span>
+    <span class="footer-note" id="footerNote">Free practice · No account needed</span>
+    <span class="footer-disclaimer disclaimer-text">Independent study aid · Not affiliated with the Ministry of Justice or KIIP · Unofficial original practice questions.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
